@@ -23,7 +23,9 @@ describe("lint performance", () => {
       lint(parseSkill(text));
       times.push(performance.now() - t0);
     }
-    expect(Math.min(...times)).toBeLessThan(300);
+    const best = Math.min(...times);
+    console.log(`2,000-line lint: best ${best.toFixed(0)} ms of ${times.map((t) => t.toFixed(0)).join(", ")}`);
+    expect(best).toBeLessThan(300);
   });
 
   it("handles 2,000 near-identical instructions without quadratic blow-up", () => {

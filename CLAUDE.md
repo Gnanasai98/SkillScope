@@ -16,7 +16,7 @@ SkillScope lints, tests and debugs SKILL.md agent skills. Requirements live in `
 ```bash
 pnpm install
 pnpm build                 # all packages, in dependency order
-pnpm test                  # every unit test (Vitest) in every package
+pnpm test                  # every unit test (Vitest) in every package, then the 300 ms lint check alone
 pnpm lint && pnpm typecheck
 xvfb-run -a pnpm --filter skillscope-vscode test:extension   # extension tests in a real VS Code
 pnpm package:vscode        # .vsix
