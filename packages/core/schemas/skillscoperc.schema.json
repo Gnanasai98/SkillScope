@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://skillscope.dev/schemas/skillscoperc.schema.json",
+  "title": "SkillScope linter config (.skillscoperc)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "ignore": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "enum": [
+              "off",
+              "error",
+              "warning",
+              "info",
+              "hint"
+            ]
+          },
+          {
+            "type": "array",
+            "items": [
+              {
+                "enum": [
+                  "off",
+                  "error",
+                  "warning",
+                  "info",
+                  "hint"
+                ]
+              },
+              {
+                "type": "object"
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 2
+          },
+          {
+            "type": "object"
+          }
+        ]
+      },
+      "propertyNames": {
+        "enum": [
+          "frontmatter-required",
+          "frontmatter-name",
+          "frontmatter-description",
+          "file-size",
+          "section-size",
+          "duplicate-instructions",
+          "vague-wording",
+          "weak-description",
+          "broken-reference"
+        ]
+      }
+    }
+  }
+}

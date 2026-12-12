@@ -1,0 +1,10 @@
+skill: ./SKILL.md
+tests:
+  - name: says hello
+    prompt: "Hi, I'm Sam"
+    expect:
+      - contains: "Sam"
+  - name: writes summary
+    prompt: "Summarize: the sky is blue."
+    expect:
+      - file_created: "summary.md"

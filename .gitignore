@@ -1,0 +1,10 @@
+node_modules/
+dist/
+out/
+*.vsix
+.vscode-test/
+.skillscope/
+coverage/
+*.log
+intellij/build/
+intellij/.gradle/

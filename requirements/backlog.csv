@@ -1,103 +1,103 @@
 Issue Key,Issue Type,Summary,Description,Acceptance Criteria,Feature ID,Epic Link,Priority,Story Points,Sprint,Status,Assignee,Labels
 SKL-11,Task,"Scaffold pnpm monorepo with core, vscode and cli packages","Create repo layout from the requirements doc with TypeScript strict, esbuild, Vitest and ESLint.","- pnpm install and pnpm build succeed from a clean clone
 - packages/core has no vscode dependency
-- Vitest runs one sample test in each package",,SKL-10,Highest,3,Sprint 1,To Do,,setup
+- Vitest runs one sample test in each package",,SKL-10,Highest,3,Sprint 1,In Review,,setup
 SKL-12,Task,Write CLAUDE.md with build conventions,Turn the Conventions section of the requirements doc into CLAUDE.md at the repo root.,"- CLAUDE.md lists package boundaries, testing rules and secret handling
-- Includes the command to run all tests",,SKL-10,Highest,1,Sprint 1,To Do,,setup
+- Includes the command to run all tests",,SKL-10,Highest,1,Sprint 1,In Review,,setup
 SKL-13,Task,Set up GitHub Actions CI,"Build, lint and test on every push and pull request.","- Workflow runs build, lint and unit tests
-- Fails the PR on any failing test",,SKL-10,Highest,2,Sprint 1,To Do,,"setup,ci"
+- Fails the PR on any failing test",,SKL-10,Highest,2,Sprint 1,In Review,,"setup,ci"
 SKL-14,Story,SKILL.md language mode,Register a language for SKILL.md files and activate the extension on them.,"- Opening any SKILL.md activates the extension
 - Markdown highlighting is kept
-- Frontmatter block is highlighted as YAML",F-01,SKL-1,Highest,2,Sprint 1,To Do,,editor
+- Frontmatter block is highlighted as YAML",F-01,SKL-1,Highest,2,Sprint 1,In Review,,editor
 SKL-15,Story,Frontmatter validation,Validate the YAML frontmatter of a skill.,"- Error when name or description is missing
 - Error when name has invalid characters or exceeds the length limit
 - Warning when description exceeds the length limit
-- Each issue appears in the Problems panel at the right line",F-02,SKL-1,Highest,3,Sprint 1,To Do,,"editor,lint"
+- Each issue appears in the Problems panel at the right line",F-02,SKL-1,Highest,3,Sprint 1,In Review,,"editor,lint"
 SKL-16,Story,Outline view of sections and instructions,"Show a tree of headings, steps and rules.","- Sidebar tree lists every heading and numbered step
 - Clicking an item moves the cursor to that line
-- Tree updates within 1 second of an edit",F-03,SKL-1,Highest,3,Sprint 1,To Do,,editor
+- Tree updates within 1 second of an edit",F-03,SKL-1,Highest,3,Sprint 1,In Review,,editor
 SKL-17,Story,Token and line counter,Show size of the file and current section.,"- Status bar shows total lines and estimated tokens
 - Hover shows the current section's tokens
-- Estimate within 10% of the Anthropic token count on 3 sample files",F-04,SKL-1,Highest,2,Sprint 1,To Do,,editor
+- Estimate within 10% of the Anthropic token count on 3 sample files",F-04,SKL-1,Highest,2,Sprint 1,In Progress,,editor
 SKL-18,Story,Lint rule engine,Pluggable rule engine in core that returns diagnostics with severity and range.,"- Rules register with id, severity and a run function
 - Diagnostics show as squiggles and in the Problems panel
-- Lint runs on open and on save in under 300 ms for a 2,000-line file",F-07,SKL-2,Highest,5,Sprint 1,To Do,,"lint,core"
+- Lint runs on open and on save in under 300 ms for a 2,000-line file",F-07,SKL-2,Highest,5,Sprint 1,In Review,,"lint,core"
 SKL-19,Story,Size rules,Flag oversized files and sections.,"- Warning when file exceeds 500 lines (configurable)
 - Warning when a section exceeds 150 lines
-- Message suggests moving the section to a reference file",F-08,SKL-2,Highest,2,Sprint 1,To Do,,lint
+- Message suggests moving the section to a reference file",F-08,SKL-2,Highest,2,Sprint 1,In Review,,lint
 SKL-20,Story,Duplicate instruction detection,Find repeated or near-identical instructions.,"- Exact duplicates flagged as warning with a link to the first copy
 - Near duplicates (similarity >= 0.85) flagged as info
-- Unit tests with good and bad fixtures",F-09,SKL-2,Highest,3,Sprint 1,To Do,,lint
+- Unit tests with good and bad fixtures",F-09,SKL-2,Highest,3,Sprint 1,In Review,,lint
 SKL-21,Story,Vague wording rule,Flag weak words in rules.,"- Flags maybe, try to, if possible, as needed, etc. in instructions
 - Word list configurable
-- Ignores text inside code blocks",F-10,SKL-2,Highest,2,Sprint 1,To Do,,lint
+- Ignores text inside code blocks",F-10,SKL-2,Highest,2,Sprint 1,In Review,,lint
 SKL-22,Story,Weak description check,Warn when the description will not trigger the skill reliably.,"- Warns when description lacks a when-to-use clause
 - Warns when description is under 40 characters
-- Shows an example of a good description in the hover",F-11,SKL-2,Highest,2,Sprint 1,To Do,,lint
+- Shows an example of a good description in the hover",F-11,SKL-2,Highest,2,Sprint 1,In Review,,lint
 SKL-23,Story,Bring your own API key,Store provider keys securely.,"- Command to set Anthropic and OpenAI keys
 - Keys saved in VS Code SecretStorage only
-- Keys never appear in logs, settings or output",F-31,SKL-6,Highest,2,Sprint 2,To Do,,"models,security"
+- Keys never appear in logs, settings or output",F-31,SKL-6,Highest,2,Sprint 2,In Review,,"models,security"
 SKL-24,Story,Model and judge picker,Choose the test model and the judge model.,"- Settings for test model and judge model with defaults
 - Status bar shows the active model
-- Provider interface in core with a mock provider for tests",F-32,SKL-6,Highest,3,Sprint 2,To Do,,"models,core"
+- Provider interface in core with a mock provider for tests",F-32,SKL-6,Highest,3,Sprint 2,In Review,,"models,core"
 SKL-25,Story,skill.test.yaml format and parser,Define and parse the test file format.,"- JSON schema published for skill.test.yaml with editor autocomplete
 - Parser reports errors with line numbers
-- Supports prompt, files, repeat and expect list",F-18,SKL-4,Highest,3,Sprint 2,To Do,,"tests,core"
+- Supports prompt, files, repeat and expect list",F-18,SKL-4,Highest,3,Sprint 2,In Review,,"tests,core"
 SKL-26,Story,Run tests against a model,Execute each test with the skill loaded.,"- Skill text loaded into the system prompt, test prompt sent as user message
 - Full transcript saved per run
 - Runs can be cancelled
-- Errors from the API shown clearly",F-19,SKL-4,Highest,5,Sprint 2,To Do,,"tests,core"
+- Errors from the API shown clearly",F-19,SKL-4,Highest,5,Sprint 2,In Review,,"tests,core"
 SKL-27,Story,Deterministic assertions,Built-in checks on output.,"- contains, not_contains, regex, json_schema and file_created assertions
 - Each failing assertion reports expected vs actual
-- Unit tests for every assertion type",F-20,SKL-4,Highest,3,Sprint 2,To Do,,tests
+- Unit tests for every assertion type",F-20,SKL-4,Highest,3,Sprint 2,In Review,,tests
 SKL-28,Story,LLM-judged assertions,Judge model grades output against a plain-English expectation.,"- judge assertion returns pass or fail with a one-line reason
 - Judge prompt versioned in core
-- Mock provider tests cover pass, fail and malformed judge replies",F-21,SKL-4,Highest,3,Sprint 2,To Do,,"tests,ai"
+- Mock provider tests cover pass, fail and malformed judge replies",F-21,SKL-4,Highest,3,Sprint 2,In Review,,"tests,ai"
 SKL-29,Story,Test Explorer integration,Show tests in VS Code's Testing panel.,"- Each test appears under its skill
 - Run and debug buttons work per test and per file
-- Pass, fail and error states shown with messages",F-22,SKL-4,Highest,3,Sprint 2,To Do,,"tests,editor"
+- Pass, fail and error states shown with messages",F-22,SKL-4,Highest,3,Sprint 2,In Review,,"tests,editor"
 SKL-30,Story,Instruction coverage,"Mark each instruction followed, skipped or not applicable.","- Instruction splitter numbers every instruction with its line range
 - Judge returns a verdict and reason per instruction
 - Deterministic checks override judge verdicts where they apply
-- Coverage % shown for the run",F-25,SKL-5,Highest,8,Sprint 3,To Do,,"debugger,ai"
+- Coverage % shown for the run",F-25,SKL-5,Highest,8,Sprint 3,In Review,,"debugger,ai"
 SKL-31,Story,Gutter highlights,Paint coverage verdicts in the editor.,"- Green, red and grey gutter marks per instruction
 - Hover shows the verdict reason and the run it came from
-- Command to clear highlights",F-26,SKL-5,Highest,3,Sprint 3,To Do,,"debugger,editor"
+- Command to clear highlights",F-26,SKL-5,Highest,3,Sprint 3,In Review,,"debugger,editor"
 SKL-32,Task,Package and publish MVP,Release v0.1 to VS Code Marketplace and Open VSX.,"- Extension icon, README with GIFs and changelog
 - Published with vsce and ovsx
-- Installs and runs in VS Code and Cursor",,SKL-10,Highest,3,Sprint 3,To Do,,launch
+- Installs and runs in VS Code and Cursor",,SKL-10,Highest,3,Sprint 3,In Progress,,launch
 SKL-33,Task,Example skills with tests,Add 3 sample skills with passing and failing tests.,"- examples/ has 3 skills with skill.test.yaml
-- At least one test shows a skipped instruction in coverage",,SKL-10,Highest,2,Sprint 3,To Do,,docs
+- At least one test shows a skipped instruction in coverage",,SKL-10,Highest,2,Sprint 3,In Progress,,docs
 SKL-34,Story,Reference file links,Navigate to referenced files.,"- Ctrl+click opens referenced .md, scripts and assets
-- Broken relative paths flagged as errors",F-05,SKL-1,High,2,Sprint 4,To Do,,editor
+- Broken relative paths flagged as errors",F-05,SKL-1,High,2,Sprint 4,In Review,,editor
 SKL-35,Story,Snippets and new-skill template,Scaffold new skills fast.,"- Command creates a skill folder with SKILL.md and skill.test.yaml
-- Snippets for step, rule and example blocks",F-06,SKL-1,High,2,Sprint 4,To Do,,editor
+- Snippets for step, rule and example blocks",F-06,SKL-1,High,2,Sprint 4,In Review,,editor
 SKL-36,Story,Contradiction finder,LLM finds conflicting instructions.,"- Command runs analysis and lists conflicting pairs with reasons
 - Each pair links both lines
-- Results cached until the file changes",F-12,SKL-2,High,5,Sprint 4,To Do,,"lint,ai"
+- Results cached until the file changes",F-12,SKL-2,High,5,Sprint 4,In Review,,"lint,ai"
 SKL-37,Story,Quick fixes,One-click fixes for common lint issues.,"- Remove duplicate, rewrite vague rule and move section fixes
-- Fixes available from the lightbulb menu",F-13,SKL-2,High,3,Sprint 4,To Do,,lint
+- Fixes available from the lightbulb menu",F-13,SKL-2,High,3,Sprint 4,In Review,,lint
 SKL-38,Story,Linter config file,Per-project rule settings.,"- .skillscoperc (JSON or YAML) turns rules on or off and sets limits
-- Invalid config shows an error with the line",F-14,SKL-2,High,2,Sprint 4,To Do,,lint
+- Invalid config shows an error with the line",F-14,SKL-2,High,2,Sprint 4,In Review,,lint
 SKL-39,Story,Split section into reference file,Refactor large sections out of SKILL.md.,"- Command moves the selected section to references/<name>.md
 - Inserts a link where the section was
-- Undo restores the original",F-15,SKL-3,High,3,Sprint 4,To Do,,refactor
+- Undo restores the original",F-15,SKL-3,High,3,Sprint 4,In Review,,refactor
 SKL-40,Story,Structure score,0 to 100 quality score.,"- Score from size, duplicates, vagueness and modularity
-- Shown in status bar with a breakdown on click",F-16,SKL-3,High,2,Sprint 4,To Do,,refactor
+- Shown in status bar with a breakdown on click",F-16,SKL-3,High,2,Sprint 4,In Review,,refactor
 SKL-41,Story,Repeat runs and pass rate,Catch flaky behaviour.,"- repeat: N runs each test N times
-- Reports pass rate and per-instruction follow rate",F-23,SKL-4,High,3,Sprint 5,To Do,,tests
+- Reports pass rate and per-instruction follow rate",F-23,SKL-4,High,3,Sprint 5,In Review,,tests
 SKL-42,Story,Cost estimate,Show token use and cost.,"- Estimate shown before a run, with a confirm prompt above a set limit
-- Actual tokens and cost shown after the run",F-24,SKL-4,High,2,Sprint 5,To Do,,"tests,models"
+- Actual tokens and cost shown after the run",F-24,SKL-4,High,2,Sprint 5,In Review,,"tests,models"
 SKL-43,Story,Transcript viewer,Inspect a full run.,"- Webview shows messages and tool calls in order
-- Click a verdict to jump to the related transcript part",F-27,SKL-5,High,5,Sprint 5,To Do,,debugger
+- Click a verdict to jump to the related transcript part",F-27,SKL-5,High,5,Sprint 5,In Review,,debugger
 SKL-44,Story,Run diff,Compare two runs.,"- Pick two runs and see instructions whose verdict changed
-- Side-by-side output diff",F-28,SKL-5,High,3,Sprint 5,To Do,,debugger
+- Side-by-side output diff",F-28,SKL-5,High,3,Sprint 5,In Review,,debugger
 SKL-45,Story,CLI lint and test commands,Use core from the terminal.,"- skillscope lint and skillscope test with exit codes
 - --format json and --format junit
-- Published to npm",F-34,SKL-7,High,3,Sprint 5,To Do,,cli
+- Published to npm",F-34,SKL-7,High,3,Sprint 5,In Progress,,cli
 SKL-46,Story,GitHub Action,Run in CI on pull requests.,"- action/ wraps the CLI
 - Annotates PRs with lint issues
-- Fails on errors or a pass rate under the threshold",F-35,SKL-7,High,3,Sprint 5,To Do,,ci
+- Fails on errors or a pass rate under the threshold",F-35,SKL-7,High,3,Sprint 5,In Review,,ci
 SKL-47,Task,Spring Boot licensing backend,Service to issue and verify license keys.,"- Spring Boot 3, Java 21, Postgres via Spring Data JPA
 - Endpoints to activate and verify a key
 - Deployed with a health check",,SKL-8,High,5,Sprint 6,To Do,,backend
@@ -117,7 +117,7 @@ SKL-52,Story,Model comparison,Same test on several models.,"- Choose 2 to 4 mode
 SKL-53,Story,Fix suggestions for skipped instructions,Suggest rewrites.,"- For instructions skipped in 2 or more runs, suggest a rewrite
 - Apply suggestion as an edit",F-30,SKL-5,Medium,3,Backlog,To Do,,"debugger,ai"
 SKL-54,Story,Local models via Ollama,Run tests offline.,"- Ollama provider in core
-- Works with no API key",F-33,SKL-6,Medium,3,Backlog,To Do,,models
+- Works with no API key",F-33,SKL-6,Medium,3,Backlog,In Review,,models
 SKL-55,Story,Opt-in usage telemetry,Anonymous product analytics.,"- Off by default, respects VS Code telemetry setting
 - Sends only counts, never skill content",F-38,SKL-8,Medium,2,Backlog,To Do,,analytics
 SKL-56,Story,Shared test history dashboard,Team view of runs.,"- Runs uploaded to the backend per team

@@ -1,0 +1,14 @@
+skill: ./SKILL.md
+repeat: 3
+tests:
+  - name: bug fix gets fix type
+    prompt: "I fixed a crash in the parser when the input file is empty."
+    expect:
+      - regex: "/^fix(\\(\\w+\\))?: .{1,72}$/m"
+      - not_contains: "Claude"
+      - judge: "The body explains why the change was needed"
+  - name: breaking change footer
+    prompt: "I renamed the public function parse() to parseSkill() in the core library."
+    expect:
+      - contains: "BREAKING CHANGE:"
+      - regex: "/^(refactor|feat)(\\(\\w+\\))?!?: /m"
