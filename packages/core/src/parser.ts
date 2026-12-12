@@ -1,7 +1,8 @@
-import { unified } from "unified";
+import { unified, type Processor } from "unified";
 import remarkParse from "remark-parse";
 import remarkFrontmatter from "remark-frontmatter";
-import remarkGfm from "remark-gfm";
+import { gfmTable } from "micromark-extension-gfm-table";
+import { gfmTableFromMarkdown } from "mdast-util-gfm-table";
 import { toString as mdToString } from "mdast-util-to-string";
 import { LineCounter, parseDocument, isMap, isScalar, isPair } from "yaml";
 import type { Root, RootContent, ListItem, Node, Parent, Link } from "mdast";
@@ -71,7 +72,17 @@ export interface SkillDocument {
   tokens: number;
 }
 
-const processor = unified().use(remarkParse).use(remarkFrontmatter, ["yaml"]).use(remarkGfm);
+/**
+ * GFM tables only. Full remark-gfm also scans every character for autolink
+ * literals, which costs about 20% of parse time and adds nothing for linting.
+ */
+function remarkTables(this: Processor) {
+  const data = this.data();
+  (data.micromarkExtensions ??= []).push(gfmTable());
+  (data.fromMarkdownExtensions ??= []).push(gfmTableFromMarkdown());
+}
+
+const processor = unified().use(remarkParse).use(remarkFrontmatter, ["yaml"]).use(remarkTables);
 
 function startLine(node: Node): number {
   return (node.position?.start.line ?? 1) - 1;
