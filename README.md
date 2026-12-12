@@ -16,7 +16,7 @@ Requirements and the Jira backlog are in [requirements/](requirements). See [CLA
 | [packages/vscode](packages/vscode) | VS Code extension ([README](packages/vscode/README.md)) |
 | [packages/cli](packages/cli) | `skillscope lint`, `skillscope test`, `skillscope tokens` |
 | [action](action) | GitHub Action wrapping the CLI |
-| [intellij](intellij) | IntelliJ plugin using the CLI |
+| [intellij](intellij) | IntelliJ plugin ([README](intellij/README.md)): lint with quick fixes, run tests, gutter coverage |
 | [examples](examples) | Three sample skills with tests |
 
 ## Develop

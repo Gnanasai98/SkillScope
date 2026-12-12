@@ -20,6 +20,8 @@ import {
 export type Format = "text" | "json" | "junit" | "github";
 
 export interface Io {
+  /** Reads all of stdin; used by --stdin-filename. */
+  readStdin?: () => string;
   out: (s: string) => void;
   err: (s: string) => void;
   cwd: string;
@@ -35,6 +37,7 @@ Usage:
 
 Options:
   --format text|json|junit|github   Output format (default text). github prints workflow annotations.
+  --stdin-filename <path>           lint: read the file content from stdin and report it as <path> (for editors)
   --max-warnings <n>                lint: fail when there are more than n warnings (default: no limit)
   --model <name>                    test: model under test (default: the test file's model, else claude-sonnet-5-5)
   --judge <name>                    test: judge model (default: the test file's judge, else claude-haiku-5-5)
@@ -57,6 +60,7 @@ interface Args {
   only: string[];
   coverage: boolean;
   help: boolean;
+  stdinFilename?: string;
 }
 
 export function parseArgs(argv: string[]): Args {
@@ -79,6 +83,7 @@ export function parseArgs(argv: string[]): Args {
     else if (arg === "--min-pass-rate") a.minPassRate = Number(next());
     else if (arg === "--only") a.only.push(next());
     else if (arg === "--no-coverage") a.coverage = false;
+    else if (arg === "--stdin-filename") a.stdinFilename = next();
     else if (arg.startsWith("-")) throw new UsageError(`Unknown option ${arg}`);
     else if (!a.command) a.command = arg;
     else a.paths.push(arg);
@@ -146,7 +151,8 @@ export async function main(argv: string[], io: Io): Promise<number> {
 }
 
 function lintCommand(args: Args, io: Io): number {
-  const files = findFiles(args.paths, io.cwd, (n) => /^skill\.md$/i.test(n));
+  const stdinPath = args.stdinFilename ? path.resolve(io.cwd, args.stdinFilename) : undefined;
+  const files = stdinPath ? [stdinPath] : findFiles(args.paths, io.cwd, (n) => /^skill\.md$/i.test(n));
   if (!files.length) {
     io.err("No SKILL.md files found.");
     return 2;
@@ -160,7 +166,8 @@ function lintCommand(args: Args, io: Io): number {
     }
     const rel = path.relative(io.cwd, f) || f;
     if (loaded.config.ignore.some((g) => matchGlob(g, rel.replace(/\\/g, "/")))) continue;
-    const doc = parseSkill(readFileSync(f, "utf8"), f);
+    const text = f === stdinPath ? (io.readStdin?.() ?? "") : readFileSync(f, "utf8");
+    const doc = parseSkill(text, f);
     const issues = lint(doc, { config: loaded.config, fileExists: fileExistsNear(f) });
     results.push({ file: rel, issues, score: structureScore(doc, issues).score });
   }

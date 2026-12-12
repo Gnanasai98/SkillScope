@@ -4,7 +4,7 @@ out/
 *.vsix
 .vscode-test/
 .skillscope/
-coverage/
+/coverage/
 *.log
 intellij/build/
 intellij/.gradle/

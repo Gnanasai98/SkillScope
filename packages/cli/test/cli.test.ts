@@ -77,3 +77,14 @@ describe("skillscope test", () => {
     expect(t.out.join("")).toMatch(/<testsuite name="commit-message-writer\/skill.test.yaml" tests="2" failures="2"/);
   });
 });
+
+describe("skillscope lint --stdin-filename", () => {
+  it("lints unsaved editor content", async () => {
+    const t = io();
+    const code = await main(["lint", "--format", "json", "--stdin-filename", "x/SKILL.md"], { ...t.io, readStdin: () => "---\nname: Bad Name\ndescription: x\n---\n- Maybe do it.\n" });
+    const json = JSON.parse(t.out.join("\n"));
+    expect(code).toBe(1);
+    expect(json.files[0].file).toBe("x/SKILL.md");
+    expect(json.files[0].issues.map((i: { ruleId: string }) => i.ruleId)).toContain("vague-wording");
+  });
+});
