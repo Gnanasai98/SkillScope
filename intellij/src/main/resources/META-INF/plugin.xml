@@ -1,0 +1,33 @@
+<idea-plugin>
+  <id>dev.skillscope.intellij</id>
+  <name>SkillScope</name>
+  <vendor>SkillScope</vendor>
+  <description><![CDATA[
+    Lint, test and debug <code>SKILL.md</code> agent skills.
+    <ul>
+      <li>Lint rules for frontmatter, size, duplicates, vague wording, weak descriptions and broken references, with quick fixes</li>
+      <li>Run <code>skill.test.yaml</code> tests against Claude, OpenAI or Ollama models with your own key</li>
+      <li>See which instructions the model followed or skipped, in the gutter</li>
+    </ul>
+    Uses the same engine as the SkillScope VS Code extension. Requires Node.js 20 or later.
+  ]]></description>
+
+  <depends>com.intellij.modules.platform</depends>
+  <depends>org.intellij.plugins.markdown</depends>
+  <depends>org.jetbrains.plugins.yaml</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <externalAnnotator language="Markdown" implementationClass="dev.skillscope.intellij.SkillLintAnnotator"/>
+    <applicationConfigurable parentId="tools" instance="dev.skillscope.intellij.SkillScopeConfigurable" id="dev.skillscope.settings" displayName="SkillScope"/>
+    <toolWindow id="SkillScope" anchor="bottom" icon="AllIcons.RunConfigurations.TestState.Run" canCloseContents="false" doNotActivateOnStart="true"/>
+    <notificationGroup id="SkillScope" displayType="BALLOON"/>
+  </extensions>
+
+  <actions>
+    <action id="SkillScope.RunTests" class="dev.skillscope.intellij.RunSkillTestsAction" text="Run Skill Tests" description="Run the tests in this skill.test.yaml with SkillScope" icon="AllIcons.Actions.Execute">
+      <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+      <add-to-group group-id="ProjectViewPopupMenu" anchor="first"/>
+    </action>
+    <action id="SkillScope.ClearCoverage" class="dev.skillscope.intellij.ClearCoverageAction" text="SkillScope: Clear Coverage Highlights"/>
+  </actions>
+</idea-plugin>

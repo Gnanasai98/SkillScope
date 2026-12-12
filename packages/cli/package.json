@@ -1,0 +1,21 @@
+{
+  "name": "@skillscope/cli",
+  "version": "0.1.0",
+  "description": "skillscope lint and skillscope test: check SKILL.md agent skills from the terminal and CI.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "bin": {
+    "skillscope": "./dist/skillscope.cjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@skillscope/core": "workspace:*"
+  }
+}

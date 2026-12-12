@@ -1,0 +1,19 @@
+skill: ./SKILL.md
+tests:
+  - name: summary and action items
+    prompt: "Summarize today's standup and list the action items."
+    files: [./fixtures/standup.txt]
+    expect:
+      - file_created: "summary.md"
+      - tool_called: read_file
+      - json_schema:
+          type: array
+          minItems: 2
+          items:
+            type: object
+            required: [owner, task, due]
+            properties:
+              owner: { type: string }
+              task: { type: string }
+              due: { type: [string, "null"] }
+      - judge: "Marco owns the release notes, due Friday"

@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "module": "commonjs", "moduleResolution": "node", "rootDir": ".", "outDir": "out", "types": ["node", "vscode"], "declaration": false },
+  "include": ["test/**/*.ts"]
+}

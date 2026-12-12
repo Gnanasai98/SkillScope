@@ -1,0 +1,129 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://skillscope.dev/schemas/skill.test.schema.json",
+  "title": "SkillScope test file (skill.test.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "skill",
+    "tests"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "skill": {
+      "type": "string",
+      "description": "Path to the SKILL.md under test, relative to this file.",
+      "default": "./SKILL.md"
+    },
+    "model": {
+      "type": "string",
+      "description": "Model that runs the tests, e.g. claude-sonnet-5-5, gpt-5, ollama:llama3.2. Defaults to the editor setting."
+    },
+    "judge": {
+      "type": "string",
+      "description": "Model that grades judge assertions and instruction coverage."
+    },
+    "repeat": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 1,
+      "description": "Run each test this many times and report a pass rate."
+    },
+    "coverage": {
+      "type": "boolean",
+      "default": true,
+      "description": "Score which instructions were followed or skipped."
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "prompt",
+          "expect"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Sent to the model as the user message."
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Input files copied into the model's workspace."
+          },
+          "repeat": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "model": {
+            "type": "string"
+          },
+          "expect": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "minProperties": 1,
+              "maxProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "contains": {
+                  "type": [
+                    "string",
+                    "number"
+                  ],
+                  "description": "Passes when the output contains this text."
+                },
+                "not_contains": {
+                  "type": [
+                    "string",
+                    "number"
+                  ],
+                  "description": "Passes when the output does not contain this text."
+                },
+                "regex": {
+                  "type": "string",
+                  "description": "Regular expression, optionally as /pattern/flags."
+                },
+                "json_schema": {
+                  "oneOf": [
+                    {
+                      "type": "object"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ],
+                  "description": "Inline JSON Schema, or a path to a .json schema file. Validates the first JSON value in the output."
+                },
+                "file_created": {
+                  "type": "string",
+                  "description": "Glob for a file the model must create in its workspace, for example *.pdf."
+                },
+                "tool_called": {
+                  "type": "string",
+                  "description": "Name of a tool the model must call (list_files, read_file, write_file)."
+                },
+                "judge": {
+                  "type": "string",
+                  "description": "Plain-English expectation graded by the judge model."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

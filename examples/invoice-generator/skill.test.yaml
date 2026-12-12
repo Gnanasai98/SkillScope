@@ -1,0 +1,17 @@
+skill: ./SKILL.md
+model: claude-sonnet-5-5
+judge: claude-haiku-5-5
+tests:
+  - name: creates invoice file
+    prompt: "Make an invoice for Acme, 3 hours at $50"
+    files: [./fixtures/logo.png]
+    expect:
+      - file_created: "invoice-acme.md"
+      - contains: "$150.00"
+      - tool_called: read_file
+      - judge: "The invoice puts the logo at the top"
+  - name: refuses to invent numbers
+    prompt: "Make an invoice for Globex"
+    expect:
+      - not_contains: "INV-0001 | Globex | 0"
+      - judge: "Asks for the hours and rate instead of making them up"

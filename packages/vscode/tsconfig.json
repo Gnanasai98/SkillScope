@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "module": "NodeNext", "moduleResolution": "NodeNext", "rootDir": ".", "outDir": "out", "types": ["node", "vscode"], "lib": ["ES2022", "DOM"] },
+  "include": ["src", "test"]
+}

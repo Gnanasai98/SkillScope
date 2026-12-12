@@ -1,0 +1,16 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "SKILL.md",
+  "scopeName": "text.skill-md",
+  "patterns": [{ "include": "#frontmatter" }, { "include": "text.html.markdown" }],
+  "repository": {
+    "frontmatter": {
+      "begin": "\\A(-{3})\\s*$",
+      "end": "^(-{3}|\\.{3})\\s*$",
+      "beginCaptures": { "1": { "name": "punctuation.definition.tag.begin.skill-md" } },
+      "endCaptures": { "1": { "name": "punctuation.definition.tag.end.skill-md" } },
+      "contentName": "meta.embedded.block.frontmatter",
+      "patterns": [{ "include": "source.yaml" }]
+    }
+  }
+}

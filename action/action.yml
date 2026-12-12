@@ -1,0 +1,64 @@
+name: SkillScope
+description: Lint and test SKILL.md agent skills on every pull request.
+branding:
+  icon: check-square
+  color: purple
+inputs:
+  command:
+    description: "lint, test, or both (lint then test)"
+    default: lint
+  paths:
+    description: Space-separated files or folders. Default is the whole repository.
+    default: "."
+  max-warnings:
+    description: "lint: fail when there are more warnings than this. Empty means no limit."
+    default: ""
+  min-pass-rate:
+    description: "test: pass rate (0 to 1) a repeated test needs."
+    default: "1"
+  model:
+    description: "test: model under test. Empty uses each test file's model."
+    default: ""
+  judge:
+    description: "test: judge model. Empty uses each test file's judge."
+    default: ""
+  junit-file:
+    description: "test: also write JUnit XML to this path."
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - name: Build SkillScope CLI
+      shell: bash
+      working-directory: ${{ github.action_path }}/..
+      run: |
+        corepack enable
+        pnpm install --frozen-lockfile
+        pnpm --filter @skillscope/core build
+        pnpm --filter @skillscope/cli build
+    - name: Lint skills
+      if: inputs.command == 'lint' || inputs.command == 'both'
+      shell: bash
+      env:
+        SKILLSCOPE: ${{ github.action_path }}/../packages/cli/dist/skillscope.cjs
+      run: |
+        args=(lint --format github)
+        if [ -n "${{ inputs.max-warnings }}" ]; then args+=(--max-warnings "${{ inputs.max-warnings }}"); fi
+        node "$SKILLSCOPE" "${args[@]}" ${{ inputs.paths }}
+    - name: Test skills
+      if: inputs.command == 'test' || inputs.command == 'both'
+      shell: bash
+      env:
+        SKILLSCOPE: ${{ github.action_path }}/../packages/cli/dist/skillscope.cjs
+      run: |
+        args=(test --min-pass-rate "${{ inputs.min-pass-rate }}")
+        if [ -n "${{ inputs.model }}" ]; then args+=(--model "${{ inputs.model }}"); fi
+        if [ -n "${{ inputs.judge }}" ]; then args+=(--judge "${{ inputs.judge }}"); fi
+        if [ -n "${{ inputs.junit-file }}" ]; then
+          node "$SKILLSCOPE" "${args[@]}" --format junit ${{ inputs.paths }} > "${{ inputs.junit-file }}"
+        else
+          node "$SKILLSCOPE" "${args[@]}" --format github ${{ inputs.paths }}
+        fi

@@ -1,0 +1,6 @@
+Priya: We decided to ship the linter first and the test runner in January.
+Marco: I'll write the release notes by Friday.
+Priya: Lee, can you check the Marketplace listing?
+Lee: Sure, I'll do it this week.
+Marco: Are we still doing the IntelliJ plugin?
+Priya: Later. Not this quarter.

@@ -1,0 +1,37 @@
+{
+  "Skill frontmatter": {
+    "prefix": "skill",
+    "description": "Frontmatter for a new skill",
+    "body": ["---", "name: ${1:my-skill}", "description: ${2:What this skill does}. Use when ${3:the user asks to ...}.", "---", "", "# ${4:Title}", "", "$0"]
+  },
+  "Workflow steps": {
+    "prefix": "steps",
+    "description": "A numbered workflow section",
+    "body": ["## ${1:Workflow}", "", "1. ${2:First step}", "2. ${3:Second step}", "3. ${4:Third step}", "$0"]
+  },
+  "Step": {
+    "prefix": "step",
+    "description": "One numbered step",
+    "body": ["${1:1}. ${2:Do this exactly}"]
+  },
+  "Rules": {
+    "prefix": "rules",
+    "description": "A rules section",
+    "body": ["## Rules", "", "- ${1:Always ...}", "- ${2:Never ...}", "$0"]
+  },
+  "Rule": {
+    "prefix": "rule",
+    "description": "One rule",
+    "body": ["- ${1|Always,Never,Only|} ${2:...}"]
+  },
+  "Example": {
+    "prefix": "example",
+    "description": "An input and output example",
+    "body": ["## Example", "", "Input:", "", "```", "${1:user request}", "```", "", "Output:", "", "```", "${2:expected result}", "```", "$0"]
+  },
+  "Reference link": {
+    "prefix": "ref",
+    "description": "Link to a reference file loaded on demand",
+    "body": ["For ${1:details}, read [${2:the guide}](references/${3:guide}.md)."]
+  }
+}

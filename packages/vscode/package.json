@@ -1,0 +1,264 @@
+{
+  "name": "skillscope-vscode",
+  "displayName": "SkillScope: SKILL.md Linter, Tests and Debugger",
+  "description": "Lint, structure, test and debug SKILL.md agent skills: see which instructions a model followed or skipped.",
+  "version": "0.1.0",
+  "publisher": "skillscope",
+  "license": "UNLICENSED",
+  "private": true,
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Linters",
+    "Testing",
+    "Debuggers",
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "SKILL.md",
+    "agent skills",
+    "claude",
+    "lint",
+    "llm",
+    "testing"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "workspaceContains:**/SKILL.md",
+    "workspaceContains:**/skill.test.yaml",
+    "workspaceContains:**/*.skill.test.yaml"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "skill-md",
+        "aliases": [
+          "SKILL.md",
+          "Agent Skill"
+        ],
+        "filenames": [
+          "SKILL.md",
+          "skill.md"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "skill-md",
+        "scopeName": "text.skill-md",
+        "path": "./syntaxes/skill-md.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.frontmatter": "yaml"
+        }
+      }
+    ],
+    "snippets": [
+      {
+        "language": "skill-md",
+        "path": "./snippets/skill-md.json"
+      }
+    ],
+    "yamlValidation": [
+      {
+        "fileMatch": [
+          "skill.test.yaml",
+          "*.skill.test.yaml"
+        ],
+        "url": "./schemas/skill.test.schema.json"
+      },
+      {
+        "fileMatch": [
+          ".skillscoperc",
+          ".skillscoperc.yaml",
+          ".skillscoperc.yml"
+        ],
+        "url": "./schemas/skillscoperc.schema.json"
+      }
+    ],
+    "jsonValidation": [
+      {
+        "fileMatch": [
+          ".skillscoperc.json"
+        ],
+        "url": "./schemas/skillscoperc.schema.json"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "skillscope.outline",
+          "name": "Skill Outline",
+          "when": "skillscope.skillOpen"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "skillscope.setApiKey",
+        "title": "Set API Key",
+        "category": "SkillScope"
+      },
+      {
+        "command": "skillscope.clearApiKey",
+        "title": "Clear API Key",
+        "category": "SkillScope"
+      },
+      {
+        "command": "skillscope.pickModel",
+        "title": "Choose Test and Judge Models",
+        "category": "SkillScope"
+      },
+      {
+        "command": "skillscope.newSkill",
+        "title": "New Skill",
+        "category": "SkillScope"
+      },
+      {
+        "command": "skillscope.splitSection",
+        "title": "Move Section to Reference File",
+        "category": "SkillScope"
+      },
+      {
+        "command": "skillscope.showScore",
+        "title": "Show Structure Score",
+        "category": "SkillScope"
+      },
+      {
+        "command": "skillscope.findContradictions",
+        "title": "Find Contradicting Instructions (AI)",
+        "category": "SkillScope"
+      },
+      {
+        "command": "skillscope.clearHighlights",
+        "title": "Clear Coverage Highlights",
+        "category": "SkillScope"
+      },
+      {
+        "command": "skillscope.showTranscript",
+        "title": "Show Last Run Transcript",
+        "category": "SkillScope"
+      },
+      {
+        "command": "skillscope.diffRuns",
+        "title": "Compare Two Runs",
+        "category": "SkillScope"
+      },
+      {
+        "command": "skillscope.exactTokens",
+        "title": "Count Tokens Exactly (Anthropic API)",
+        "category": "SkillScope"
+      },
+      {
+        "command": "skillscope.revealLine",
+        "title": "Reveal Line",
+        "category": "SkillScope",
+        "enablement": "false"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "skillscope.splitSection",
+          "when": "editorLangId == skill-md"
+        },
+        {
+          "command": "skillscope.showScore",
+          "when": "editorLangId == skill-md"
+        },
+        {
+          "command": "skillscope.findContradictions",
+          "when": "editorLangId == skill-md"
+        },
+        {
+          "command": "skillscope.exactTokens",
+          "when": "editorLangId == skill-md"
+        },
+        {
+          "command": "skillscope.revealLine",
+          "when": "false"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "skillscope.splitSection",
+          "when": "editorLangId == skill-md",
+          "group": "1_modification"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "skillscope.newSkill",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation@9"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SkillScope",
+      "properties": {
+        "skillscope.model.test": {
+          "type": "string",
+          "default": "claude-sonnet-5-5",
+          "markdownDescription": "Model that runs skill tests. Use a name like `claude-sonnet-5-5` or `gpt-5`, or prefix the provider: `anthropic:`, `openai:`, `ollama:`. A test file's `model:` wins."
+        },
+        "skillscope.model.judge": {
+          "type": "string",
+          "default": "claude-haiku-5-5",
+          "markdownDescription": "Model that grades `judge` assertions and instruction coverage. A test file's `judge:` wins."
+        },
+        "skillscope.ollama.baseUrl": {
+          "type": "string",
+          "default": "http://localhost:11434/v1",
+          "description": "OpenAI-compatible endpoint for ollama: models."
+        },
+        "skillscope.lint.onType": {
+          "type": "boolean",
+          "default": true,
+          "description": "Lint as you type (debounced). When off, lint runs on open and save."
+        },
+        "skillscope.tests.coverage": {
+          "type": "boolean",
+          "default": true,
+          "description": "Score instruction coverage after each test run (one extra judge call per run)."
+        },
+        "skillscope.tests.saveRuns": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Save each run with its full transcript under `.skillscope/runs/` in the workspace."
+        },
+        "skillscope.tests.confirmCostAbove": {
+          "type": "number",
+          "default": 0.5,
+          "description": "Ask before a run whose estimated cost in US dollars is above this. 0 always asks; -1 never asks."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:extension": "tsc -p tsconfig.test.json && node ./out/test/runExtensionTests.js",
+    "package": "pnpm build --production && vsce package --no-dependencies",
+    "publish:vsce": "vsce publish --no-dependencies",
+    "publish:ovsx": "ovsx publish --no-dependencies"
+  },
+  "dependencies": {
+    "@skillscope/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.90.0",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.2.1",
+    "ovsx": "^0.10.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Gnanasai98/SkillScope"
+  }
+}
